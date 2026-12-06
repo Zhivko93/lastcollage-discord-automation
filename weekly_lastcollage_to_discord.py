@@ -53,7 +53,6 @@ def get_lastfm_text(value: object) -> str:
 def lastfm_request(params: dict) -> dict:
     response = requests.get(LASTFM_API_URL, params=params, timeout=30)
     if response.status_code == 403:
-        if response.status_code == 403:
         try:
             payload = response.json()
         except ValueError:
