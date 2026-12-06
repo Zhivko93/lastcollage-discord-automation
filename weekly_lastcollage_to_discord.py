@@ -61,6 +61,9 @@ def lastfm_request(params: dict) -> dict:
         error_code = payload.get("error") if isinstance(payload, dict) else None
         if type(error_code) is int:
             print(f"Last.fm returned HTTP 403 with API error code {error_code}")
+            message = payload.get("message")
+         if isinstance(message, str):
+             print("Last.fm message:", message.replace(str(params["api_key"]), "[redacted]")[:300])
         else:
             print("Last.fm returned HTTP 403 without a numeric API error code")
 
