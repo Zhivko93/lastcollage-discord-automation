@@ -52,6 +52,19 @@ def get_lastfm_text(value: object) -> str:
 
 def lastfm_request(params: dict) -> dict:
     response = requests.get(LASTFM_API_URL, params=params, timeout=30)
+    if response.status_code == 403:
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = None
+
+    error_code = payload.get("error") if isinstance(payload, dict) else None
+    if type(error_code) is int:
+        print(f"Last.fm returned HTTP 403 with API error code {error_code}")
+    else:
+        print("Last.fm returned HTTP 403 without a numeric API error code")
+
+response.raise_for_status()
     response.raise_for_status()
     data = response.json()
 
